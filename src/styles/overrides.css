@@ -1,0 +1,151 @@
+/* Testimonial slider dots. */
+.testimonial-slide-dots .w-slider-dot {
+  width: 24px;
+  height: 4px;
+  border-radius: 40px !important;
+  margin: 0;
+  padding: 0;
+}
+
+.testimonial-slide-dots .w-slider-dot.w-active {
+  width: 48px;
+}
+
+/* Mobile menu, which the page script drives. */
+.hamburger-menu-wrapper {
+  display: block;
+}
+
+.hamburger-menu-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* The original collapses the nav below 992px (data-collapse="medium"); the button only shows there. */
+@media (min-width: 992px) {
+  .hamburger-menu-wrapper {
+    display: none;
+  }
+}
+
+.form-status {
+  margin-top: 1rem;
+  color: var(--theme-color-paragraph);
+}
+
+/* Home services accordion: the hovered row opens, the others close. */
+.service-accordion-content {
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 500ms ease, opacity 500ms ease;
+}
+
+.service-active-bg {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.single-services-wrap:hover .service-accordion-content {
+  max-height: 25rem;
+  opacity: 1;
+}
+
+.single-services-wrap:hover .service-active-bg {
+  opacity: 1;
+}
+
+/* FAQ: one answer open at a time, opened by useFaq. */
+.faq-answer-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 400ms ease;
+}
+
+.single-faq-wrapper.is-open .faq-answer-wrapper {
+  max-height: 20rem;
+}
+
+.faq-minus {
+  display: none;
+}
+
+.single-faq-wrapper.is-open .faq-plus {
+  display: none;
+}
+
+.single-faq-wrapper.is-open .faq-minus {
+  display: block;
+}
+
+/* About cards: three cards share the container width instead of overflowing it sideways. */
+.single-about-card-wrap {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  margin-right: 1.5rem;
+}
+
+.single-about-card-wrap:last-child {
+  margin-right: 0;
+}
+
+/* Home banner ticker: scrolls left forever. The track holds two identical items, so moving it by half its width loops seamlessly. */
+.banner-ticker-flex {
+  width: max-content;
+  animation: banner-ticker 30s linear infinite;
+}
+
+@keyframes banner-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Services page: the card highlight shows only while the card is hovered. */
+.single-service-wrap .service-hover-bg {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.single-service-wrap:hover .service-hover-bg {
+  opacity: 1;
+}
+
+/* Services page: no separator line between the cards. */
+.single-service-wrap .service-divider-border {
+  display: none;
+}
+
+/* Services page: space between the service cards. */
+.service-collection-wrap .w-dyn-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Home services: more space between the service rows. */
+.services-flex-wrap {
+  row-gap: 2rem;
+}
+
+/* About page: space between the experience rows. */
+.experiences-flex-wrap {
+  gap: 1rem;
+}
+
+/* Fade each page in when its route changes. */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-wrapper {
+  animation: page-fade-in 400ms ease both;
+}

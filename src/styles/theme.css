@@ -1,0 +1,18 @@
+/* Global design tokens. Mirror src/theme/theme.ts. */
+:root {
+  --theme-color-body-bg: #010005;
+  --theme-color-primary: #0047ff;
+  --theme-color-text: #ffffff;
+  --theme-color-paragraph: #ffffff99;
+  --theme-color-stroke: #ffffff1f;
+  --theme-color-frame-bg: #ffffff14;
+
+  --theme-font-title: "Libre Caslon Display", serif;
+  --theme-font-secondary: "Instrument Serif", serif;
+  --theme-font-paragraph: Inter, sans-serif;
+}
+
+body {
+  background-color: var(--theme-color-body-bg);
+  color: var(--theme-color-text);
+}
